@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto glass p-10 rounded-2xl relative">
+    <div class="absolute top-0 right-0 p-6 opacity-20">
+        <i class="fas fa-quote-right text-8xl"></i>
+    </div>
+    <h1 class="text-4xl font-bold mb-4 leading-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-violet-400">
+        Optimizing Machine Learning-Based Ovarian Cancer Prediction Through Normalization Strategies
+    </h1>
+    <div class="flex flex-wrap gap-2 mb-8">
+        <span class="px-3 py-1 glass rounded-full text-xs text-pink-300 font-semibold">IEEE Access (2025)</span>
+        <span class="px-3 py-1 glass rounded-full text-xs text-blue-300 font-semibold">Dataset: PLCO Trial</span>
+    </div>
+    <div class="space-y-6 text-gray-300 leading-relaxed">
+        <section>
+            <h3 class="text-xl font-bold text-white mb-2 border-b border-white/20 pb-2">Abstract Summary</h3>
+            <p>Ovarian cancer is one of the most challenging cancers to detect early, often leading to poor survival rates. This study explores supervised and unsupervised machine learning and deep learning approaches to improve predictive performance.</p>
+        </section>
+        <section>
+            <h3 class="text-xl font-bold text-white mb-2 border-b border-white/20 pb-2">Methodology</h3>
+            <p>The research emphasizes careful data preprocessing and feature selection, comparing Min-Max Scaling and Z-Score Normalization.</p>
+        </section>
+    </div>
+</div>
+{% endblock %}

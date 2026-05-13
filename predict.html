@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="mb-6 flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-bold mb-2"><i class="fas fa-microscope mr-2"></i> Clinical Prediction</h1>
+            <p class="text-gray-300">Enter patient biomarker data to run analysis.</p>
+        </div>
+        <button type="button" onclick="fillMockData()" class="glass px-4 py-2 rounded-lg hover:bg-white/10 text-sm transition text-violet-300">
+            <i class="fas fa-magic mr-1"></i> Fill Sample Data
+        </button>
+    </div>
+    
+    <form action="/predict" method="POST" class="glass p-8 rounded-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-pink-600/20 rounded-full blur-3xl -mr-10 -mt-10"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 relative z-10">
+            {% for feature in features %}
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1 uppercase tracking-wider">{{ feature }}</label>
+                <input type="number" step="any" name="{{ feature }}" id="input_{{ feature }}" class="glass-input w-full px-3 py-2 rounded-lg text-sm" required placeholder="0.0">
+            </div>
+            {% endfor %}
+        </div>
+        <div class="mt-8 flex justify-end relative z-10">
+            <button type="submit" class="bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition duration-200 text-lg">
+                <i class="fas fa-brain mr-2"></i> Run AI Analysis
+            </button>
+        </div>
+    </form>
+    
+    {% if result is defined %}
+    <div class="mt-8 glass p-8 rounded-2xl text-center animate-pulse-once border-2 {% if result == 'Cancer (OC)' %}border-red-500/50 bg-red-900/20{% else %}border-green-500/50 bg-green-900/20{% endif %}">
+        <h2 class="text-2xl text-gray-300 mb-2">Prediction Result:</h2>
+        <div class="text-5xl font-black {% if result == 'Cancer (OC)' %}text-red-400{% else %}text-green-400{% endif %}">{{ result }}</div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function fillMockData() {
+        const mock = {'Age': 55, 'ALB': 42.1, 'ALP': 65, 'AST': 22, 'BASO#': 0.02, 'BASO%': 0.4, 'CA125': 45.3, 'CREA': 68, 'GLU.': 5.2, 'HE4': 80.5, 'IBIL': 4.1, 'K': 4.2, 'LYM#': 1.8, 'LYM%': 30.5, 'MCH': 29.5, 'Menopause': 1, 'Mg': 0.85, 'MPV': 10.2, 'Na': 140, 'NEU': 65.2, 'PCT': 0.25, 'PDW': 12.1, 'PLT': 250, 'TBIL': 12.5, 'TP': 72.4};
+        for (const [key, value] of Object.entries(mock)) {
+            let el = document.getElementById('input_' + key);
+            if(el) el.value = value;
+        }
+    }
+</script>
+<style>@keyframes pulse-once { 0% { transform: scale(0.98); opacity: 0.8; } 100% { transform: scale(1); opacity: 1; } } .animate-pulse-once { animation: pulse-once 0.5s ease-out forwards; }</style>
+{% endblock %}
